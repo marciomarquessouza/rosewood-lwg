@@ -7,6 +7,6 @@ export function buildCharacterOptions(): Option<Character>[] {
     { label: "Nun", value: "tutor" },
     { label: "Pumpkin", value: "learningNode" },
     { label: "Marlene", value: "jailer" },
-    { label: "Krampus", value: "punisher" },
+    { label: "Guardian", value: "guardian" },
   ];
 }
