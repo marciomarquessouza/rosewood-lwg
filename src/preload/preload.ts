@@ -21,6 +21,8 @@ const api: Rosewood = {
     ipcRenderer.invoke("project:push-content", path),
 
   // trails
+  createTrailRoute: (path, name) => ipcRenderer.invoke("trails:create-route", path, name),
+  createTrailPath: (path, route, name) => ipcRenderer.invoke("trails:create-path", path, route, name),
   saveTrailFile: (path, route, filename, content, originalContent) =>
     ipcRenderer.invoke("trails:save-file", path, route, filename, content, originalContent),
 
@@ -63,4 +65,5 @@ const api: Rosewood = {
 };
 
 contextBridge.exposeInMainWorld("rosewood", api);
+
 

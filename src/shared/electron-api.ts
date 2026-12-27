@@ -34,6 +34,8 @@ export interface Rosewood {
   ): Promise<void>;
 
   // trails
+  createTrailRoute(projectPath: string, name?: string): Promise<string>;
+  createTrailPath(projectPath: string, route: string, name: string): Promise<void>;
   saveTrailFile(
     projectPath: string,
     route: string,
@@ -102,4 +104,5 @@ export interface Rosewood {
     content: DayLessonLocales,
   ): Promise<void>;
 }
+
 
