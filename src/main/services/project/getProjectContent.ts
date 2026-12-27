@@ -4,6 +4,7 @@ import path from "node:path";
 
 import { ProjectContentLines } from "../../../shared/project";
 import { getGameDesignDocuments } from "../gameDesign";
+import { getTrailRoutes } from "../trails";
 import { getCharacters } from "../characters";
 import { openProject } from "./openProject";
 import { languageSchema } from "../../../schemas/language";
@@ -115,5 +116,7 @@ export async function getProjectContent(
 
   const characters = await getCharacters(projectPath);
   const gameDesign = await getGameDesignDocuments(projectPath);
-  return { lines, characters, gameDesign };
+  const trailRoutes = await getTrailRoutes(projectPath);
+  return { lines, characters, gameDesign, trailRoutes };
 }
+

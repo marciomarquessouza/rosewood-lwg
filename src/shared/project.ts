@@ -1,3 +1,4 @@
+import type { TrailRoute } from "./trails";
 import type { GameDesignDocument } from "./gameDesign";
 import type { CharacterProfile } from "../schemas/characterProfile";
 import { ProjectContent } from "../schemas/project";
@@ -11,4 +12,6 @@ export interface ProjectContentLines {
   lines: ProjectContent[];
   characters: CharacterProfile[];
   gameDesign: GameDesignDocument[];
+  trailRoutes: TrailRoute[];
 }
+

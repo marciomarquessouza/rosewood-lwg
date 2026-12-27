@@ -33,6 +33,15 @@ export interface Rosewood {
     level: Level,
   ): Promise<void>;
 
+  // trails
+  saveTrailFile(
+    projectPath: string,
+    route: string,
+    filename: string,
+    content: string,
+    originalContent: string,
+  ): Promise<void>;
+
   // game design
   saveGameDesignDocument(path: string, document: GameDesignDocument, isUpdate: boolean): Promise<void>;
   deleteGameDesignDocument(path: string, category: GameDesignCategory, slug: string): Promise<void>;
@@ -93,3 +102,4 @@ export interface Rosewood {
     content: DayLessonLocales,
   ): Promise<void>;
 }
+

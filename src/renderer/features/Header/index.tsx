@@ -1,4 +1,5 @@
 import { useProjectInfo } from "../../contexts/ProjectInfoContext";
+import { useProjectContent } from "../../contexts/ProjectContentContext";
 import { useFeedback } from "../../contexts/FeedbackContext";
 import { Button } from "../../components/Button";
 import { NavigationControls } from "../Navigation/NavigationControls";
@@ -6,6 +7,7 @@ import { NavigationControls } from "../Navigation/NavigationControls";
 export function Header() {
   const { connected, contentPath, loading } = useProjectInfo();
   const { projectPath } = useProjectInfo();
+  const { loadProjectContent } = useProjectContent();
   const { showFeedback, clearFeedback } = useFeedback();
 
   const publishContent = async (projectPath: string): Promise<string> => {
@@ -23,6 +25,7 @@ export function Header() {
         action === "refresh"
           ? await window.rosewood.pullProjectContent(projectPath)
           : await publishContent(projectPath);
+      if (action === "refresh") await loadProjectContent();
       showFeedback({
         type: "success",
         message: `◆ ${result}`,
@@ -81,3 +84,4 @@ export function Header() {
     </header>
   );
 }
+
