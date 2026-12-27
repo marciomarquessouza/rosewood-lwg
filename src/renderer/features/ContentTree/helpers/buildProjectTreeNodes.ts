@@ -12,7 +12,10 @@ type ProjectNodeType =
   | "day"
   | "lessons"
   | "lesson"
-  | "dialogues";
+  | "dialogues"
+  | "trails"
+  | "trails-routes"
+  | "trails-keys";
 
 export interface ProjectTreeNode {
   id: string;
@@ -110,6 +113,23 @@ export function buildProjectTreeNodes(
           name: "Lessons",
           children: Array.from(languages.values()),
           type: "lessons" as const,
+        },
+        {
+          id: "trail",
+          name: "Trails",
+          type: "trails" as const,
+          children: [
+            {
+              id: "trail-route",
+              name: "Routes",
+              type: "trails-routes",
+            },
+            {
+              id: "trail-key",
+              name: "Trail Keys",
+              type: "trails-keys",
+            },
+          ],
         },
       ],
     },

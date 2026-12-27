@@ -31,7 +31,10 @@ export function App() {
                   <Route index element={<Dashboard />} />
 
                   <Route path="game-design" element={<GameDesignPage />} />
-                  <Route path="game-design/:category/:slug" element={<GameDesignPage />} />
+                  <Route
+                    path="game-design/:category/:slug"
+                    element={<GameDesignPage />}
+                  />
                   <Route path="characters" element={<CharactersDashboard />} />
                   <Route path="characters/new" element={<CharacterForm />} />
                   <Route
@@ -74,6 +77,9 @@ export function App() {
                       path="project/:language/:level/days/:day/dialogues"
                       element={<DialoguesForm />}
                     />
+                  </Route>
+                  <Route path="trail" element={<div>TRAIL</div>}>
+                    <Route path="trail/routes" element={<DialoguesForm />} />
                   </Route>
                 </Route>
               </Route>

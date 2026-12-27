@@ -32,6 +32,9 @@ export function getNodePath(node: ProjectTreeNode): string | null {
     case "dialogues":
       return `/project/${language}/${level}/days/${day}/dialogues`;
 
+    case "trails":
+      return `/trails`;
+
     default:
       return null;
   }

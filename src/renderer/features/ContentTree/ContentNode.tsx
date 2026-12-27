@@ -18,6 +18,9 @@ import {
   Users,
   UserRound,
   NotebookTabs,
+  SportShoe,
+  RouteIcon,
+  KeySquare,
 } from "lucide-react";
 import { getNodePath } from "./helpers/getNodePath";
 import { ProjectTreeNode } from "./helpers/buildProjectTreeNodes";
@@ -127,4 +130,7 @@ const NODE_ICONS = {
   lessons: NotebookTabs,
   lesson: BookOpen,
   dialogues: MessageSquare,
+  trails: SportShoe,
+  "trails-routes": RouteIcon,
+  "trails-keys": KeySquare,
 } as const;
