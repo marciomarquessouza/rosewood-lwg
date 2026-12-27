@@ -45,7 +45,13 @@
     "vite": "^5.4.21"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.0.0",
+    "@codemirror/language": "^6.0.0",
+    "@codemirror/search": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
     "@electron-forge/publisher-github": "^8.0.1",
+    "@lezer/highlight": "^1.0.0",
     "@mdxeditor/editor": "^4.5.0",
     "@tailwindcss/vite": "^4.3.3",
     "@xyflow/react": "^12.9.3",

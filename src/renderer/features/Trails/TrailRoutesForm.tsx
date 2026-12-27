@@ -4,6 +4,7 @@ import { Panel } from "../../components/Panel";
 import { Feedback } from "../../components/Feedback";
 import { Button } from "../../components/Button";
 import { Select } from "../../components/Select";
+import { InkEditor } from "../../components/InkEditor";
 import { MillerColumns, MillerNode } from "../../components/MillerColumns";
 import { useProjectContent } from "../../contexts/ProjectContentContext";
 import { useProjectInfo } from "../../contexts/ProjectInfoContext";
@@ -200,22 +201,20 @@ export function TrailRoutesForm() {
     };
 
     return (
-      <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 w-[min(36rem,45vw)]">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 w-[min(44rem,60vw)]">
         <label htmlFor="trail-ink-content" className="font-bold">
           {file.name}
         </label>
-        <textarea
+        <InkEditor
+          key={key}
           id="trail-ink-content"
-          aria-label={`Ink source for ${file.name}`}
-          className="min-h-0 flex-1 resize-none rounded-md border-2 border-rosewood-ink bg-white p-3 font-mono text-sm outline-none focus:border-rosewood-accent"
+          label={`Ink source for ${file.name}`}
           value={draft.content}
           disabled={saving}
-          spellCheck={false}
-          wrap="off"
-          onChange={(event) =>
+          onChange={(content) =>
             setDrafts((previous) => ({
               ...previous,
-              [key]: { ...draft, content: event.target.value },
+              [key]: { ...draft, content },
             }))
           }
         />
@@ -332,4 +331,5 @@ export function TrailRoutesForm() {
     </Panel>
   );
 }
+
 
