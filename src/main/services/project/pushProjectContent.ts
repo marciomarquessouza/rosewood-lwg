@@ -3,7 +3,7 @@ import { promisify } from "node:util";
 import path from "node:path";
 
 import { openProject } from "./openProject";
-import { TRAILS_ROUTES_PATH } from "../../constants";
+import { TRAILS_ROUTES_PATH, TRAIL_ROUTE_NAMES_PATH } from "../../constants";
 import type { PushResponseType } from "../../../shared/electron-api";
 
 const execFileAsync = promisify(execFile);
@@ -17,6 +17,7 @@ export async function pushProjectContent(
   const scopes = [
     path.relative(cwd, contentPath),
     path.relative(cwd, path.join(targetPath, TRAILS_ROUTES_PATH)),
+    path.relative(cwd, path.join(targetPath, TRAIL_ROUTE_NAMES_PATH)),
   ];
   const changed: string[] = [];
 
@@ -43,3 +44,4 @@ export async function pushProjectContent(
 
   return "pushed";
 }
+
