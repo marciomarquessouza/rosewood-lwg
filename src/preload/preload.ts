@@ -20,6 +20,10 @@ const api: Rosewood = {
   pushProjectContent: (path) =>
     ipcRenderer.invoke("project:push-content", path),
 
+  // trails
+  saveTrailFile: (path, route, filename, content, originalContent) =>
+    ipcRenderer.invoke("trails:save-file", path, route, filename, content, originalContent),
+
   // game design
   saveGameDesignDocument: (path, document, isUpdate) => ipcRenderer.invoke("game-design:save", path, document, isUpdate),
   deleteGameDesignDocument: (path, category, slug) => ipcRenderer.invoke("game-design:delete", path, category, slug),
@@ -59,3 +63,4 @@ const api: Rosewood = {
 };
 
 contextBridge.exposeInMainWorld("rosewood", api);
+

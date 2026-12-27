@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { CONTENT_PATH } from "../../constants";
-import { ProjectInfo } from "../../../shared/project";
+import type { ProjectInfo } from "../../../shared/project";
 
 export async function openProject(projectPath: string): Promise<ProjectInfo> {
   const contentPath = path.join(projectPath, CONTENT_PATH);
@@ -21,3 +21,4 @@ export async function openProject(projectPath: string): Promise<ProjectInfo> {
     contentPath,
   };
 }
+

@@ -15,6 +15,7 @@ import { ProjectForm } from "./features/Projects/ProjectForm";
 import { AppLayout } from "./layouts/AppLayout";
 import { ProjectLayout } from "./layouts/ProjectLayout";
 import { LessonForm } from "./features/Lesson/LessonForm";
+import { TrailRoutesForm } from "./features/Trails/TrailRoutesForm";
 import { DialoguesForm } from "./features/Dialogues/DialoguesForm";
 import { GameDesignPage } from "./features/GameDesign/GameDesignPage";
 import { ProjectDashboard } from "./features/Projects/ProjectDashboard";
@@ -78,9 +79,8 @@ export function App() {
                       element={<DialoguesForm />}
                     />
                   </Route>
-                  <Route path="trail" element={<div>TRAIL</div>}>
-                    <Route path="trail/routes" element={<DialoguesForm />} />
-                  </Route>
+                  <Route path="trails" element={<TrailRoutesForm />} />
+                  <Route path="trails/routes" element={<TrailRoutesForm />} />
                 </Route>
               </Route>
             </Routes>
@@ -90,3 +90,4 @@ export function App() {
     </HashRouter>
   );
 }
+

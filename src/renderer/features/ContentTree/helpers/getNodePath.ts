@@ -35,7 +35,11 @@ export function getNodePath(node: ProjectTreeNode): string | null {
     case "trails":
       return `/trails`;
 
+    case "trails-routes":
+      return `/trails/routes`;
+
     default:
       return null;
   }
 }
+
