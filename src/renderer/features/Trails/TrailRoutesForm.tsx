@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FileText, Plus, RouteIcon } from "lucide-react";
 import { Panel } from "../../components/Panel";
 import { Feedback } from "../../components/Feedback";
@@ -78,6 +78,49 @@ function CreatePathForm({
         Create path
       </Button>
     </form>
+  );
+}
+
+function TrailSaveButton({
+  saving,
+  disabled,
+  onSave,
+}: {
+  saving: boolean;
+  disabled: boolean;
+  onSave: () => Promise<void>;
+}) {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        !(event.metaKey || event.ctrlKey) ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "s"
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      if (!event.repeat && !disabled) {
+        void onSave();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [disabled, onSave]);
+
+  return (
+    <Button
+      variant="accent"
+      disabled={disabled}
+      onClick={() => void onSave()}
+      aria-keyshortcuts="Meta+S Control+S"
+      title="Save (⌘S / Ctrl+S)"
+    >
+      {saving ? "Saving..." : "Save"}
+    </Button>
   );
 }
 
@@ -231,13 +274,11 @@ export function TrailRoutesForm() {
                 Discard
               </Button>
             )}
-            <Button
-              variant="accent"
-              disabled={saving || !dirty || stale}
-              onClick={() => void save()}
-            >
-              {saving ? "Saving..." : "Save"}
-            </Button>
+            <TrailSaveButton
+              saving={saving}
+              disabled={saving || loading || !dirty || stale}
+              onSave={save}
+            />
           </div>
         </div>
       </div>
